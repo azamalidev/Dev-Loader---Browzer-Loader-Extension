@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Loader Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <img src="logo.png" alt="Dev Loader" class="logo">
+    <div class="header-text">
+      <h1>Dev Loader</h1>
+      <p class="subtitle">Smooth Loading Animations</p>
+    </div>
+  </div>
+
+  <!-- Loader Configuration -->
+  <div class="card">
+    <h2 class="card-title">⚙️ Loader Settings</h2>
+    
+    <div class="form-group">
+      <label for="loaderType">Loader Type</label>
+      <select id="loaderType" class="select-input">
+        <option value="spinner">🔄 Spinner</option>
+        <option value="dots">⚪ Dots</option>
+        <option value="pulse">💫 Pulse</option>
+        <option value="bars">📊 Bars</option>
+        <option value="ring">⭕ Ring</option>
+        <option value="custom">🖼️ Custom Image</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="colorPicker">Color</label>
+        <div class="color-picker-wrapper">
+          <input type="color" id="colorPicker" value="#6366f1" class="color-input">
+          <span id="colorValue" class="color-value">#6366f1</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="speedControl">Speed</label>
+        <div class="speed-wrapper">
+          <input type="range" id="speedControl" min="0.5" max="3" step="0.1" value="1" class="range-input">
+          <span id="speedValue" class="speed-value">1s</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group" id="imageGroup" style="display:none;">
+      <label for="imageUpload">Upload Image</label>
+      <input type="file" id="imageUpload" accept="image/*" class="file-input">
+    </div>
+
+    <div class="form-group" id="animationGroup" style="display:none;">
+      <label>Image Animation</label>
+      <div class="animation-options">
+        <label class="radio-label">
+          <input type="radio" name="customAnimation" value="spin" checked>
+          <span>🔄 Spin</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="customAnimation" value="bounce">
+          <span>⬆️ Bounce</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="customAnimation" value="pulse">
+          <span>💫 Pulse</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="customAnimation" value="float">
+          <span>☁️ Float</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div class="preview-card">
+    <div class="preview-label">Preview</div>
+    <div id="preview" class="preview-content"></div>
+  </div>
+
+  <!-- Actions -->
+  <div class="button-group">
+    <button id="inject" class="btn btn-primary">
+      <span>▶️</span> Inject Loader
+    </button>
+    <button id="remove" class="btn btn-danger">
+      <span>🗑️</span> Remove
+    </button>
+  </div>
+
+  <!-- Code Generation -->
+  <div class="card">
+    <h2 class="card-title">📝 Generate Code</h2>
+    
+    <div class="form-group">
+      <label for="framework">Framework</label>
+      <select id="framework" class="select-input">
+        <option value="html">📄 HTML/CSS</option>
+        <option value="react">⚛️ React</option>
+        <option value="next">▲ Next.js</option>
+      </select>
+    </div>
+
+    <button id="generate" class="btn btn-secondary">Generate Code</button>
+    
+    <div class="code-wrapper">
+      <textarea id="codeOutput" class="code-textarea" placeholder="Generated code will appear here..."></textarea>
+      <button id="copyCode" class="btn btn-copy">📋 Copy Code</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Made with ❤️ for developers</p>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
